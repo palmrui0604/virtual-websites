@@ -32,4 +32,4 @@ Si nos autenticamos para acceder, podremos recibir el contenido del directorio `
 ![Octava captura](screenshots/8.png)
 
 Para terminar, si nos intentamos autenticar pero introducimos una contraseña incorrecta recibiremos el error `401 Unauthorized`:
-
+![Novena captura](screenshots/9.png)
