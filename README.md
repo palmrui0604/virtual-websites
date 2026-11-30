@@ -1,35 +1,35 @@
 # Laboratorio web 2: Seguridad
 
-## Utilización
+## Proteger un directorio con .htaccess
 
-Ejecutaremos:
+El primer paso consiste en preparar el directorio con:
+```
+sudo mkdir -p /var/www/apolo.olimpo.test/privado
+```
+![Primera captura](screenshots/1.png)
 
-   vagrant up
+En el archivo de configuración del sitio debemos crear el siguiente bloque para configurar la autentificación:\n
+![Segunda captura](screenshots/2.png)
 
-Tendremos dos máquinas virtuales:
+Ahora debemos comprobar la configuración del sitio y recargar el servicio de apache:\n
+![Tercera captura](screenshots/3.png)
 
-- `dns`
+Con los siguientes comandos se creará un archivo de contraseñas, con el usuario `alumno`, y se le configurarán los permisos:\n
+![Cuarta captura](screenshots/4.png)
 
-- `web`
+Ahora debemos crear el archivo `/var/www/apolo.olimpo.test/privado/.htaccess` con el siguiente contenido:\n
+![Quinta captura](screenshots/5.png)
 
-## Contenido
+Una vez creado el archivo de acceso, vamos a crear un archivo `index.html` dentro del directorio `privado`:\n
+![Sexta captura](screenshots/6.png)
 
-Contiene los siguientes archivos:
+### Comprobación
 
-- `README.md`, este fichero
+Si intentamos acceder sin autenticarnos, recibiremos el error `401 Unauthorized`:\n
+![Séptima captura](screenshots/7.png)
 
-- `Vagrantfile`, proyecto de Vagrant
+Si nos autenticamos para acceder, podremos recibir el contenido del directorio `privado`:\n
+![Octava captura](screenshots/8.png)
 
-- `apache2-provision.sh` con la provisión del servidor web
+Para terminar, si nos intentamos autenticar pero introducimos una contraseña incorrecta recibiremos el error `401 Unauthorized`:\n
 
-- `dns-provision.sh` con la provisión del servidor DNS
-
-Contiene los subdirectorios:
-
-- `files/apolo.olimpo.test` raíz de documentos web de dicho sitio.
-
-- `files/atenea.olimpo.test` raíz de documentos web de dicho sitio.
-
-- `files/mercurio.olimpo.test` configuración servidor web
-
-- `files/ns1.olimpo.test` configuración servidor DNS
