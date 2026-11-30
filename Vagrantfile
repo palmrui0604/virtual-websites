@@ -75,6 +75,10 @@ Vagrant.configure("2") do |config|
     
     mercurio.vm.provision "shell", name: "apache2-provision",
                           path: "apache2-provision.sh"
+    # Provisionar práctica lab2
+    mercurio.vm.provision "shell", name: "apache2-lab2-provision",
+			  path: "apache2-lab2-provision.sh"
+
 
   end # mercurio
    
