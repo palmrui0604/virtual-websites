@@ -1,35 +1,20 @@
-# Laboratorio web 1: Sitios virtuales
+# Laboratorio web 4: Pruebas de monitorización
 
-## Utilización
+El primer paso consiste en activar el módulo `status` de Apache con:
+```
+sudo a2enmod status
+```
+![1](screenshots/1.png)
 
-Ejecutaremos:
+A continuación, debemos modificar el archivo de configuración de la página, introduciendo el siguiente bloque:
+![2](screenshots/2.png)
 
-   vagrant up
+Comprobamos que la sintaxis es correcta y reiniciamos el servicio:  
+![3](screenshots/3.png)
 
-Tendremos dos máquinas virtuales:
+Y por último, podemos acceder a la página de estado con el siguiente comando:
+```
+curl http://apolo.olimpo.test/server-status?auto
+```
+![4](screenshots/4.png)
 
-- `dns`
-
-- `web`
-
-## Contenido
-
-Contiene los siguientes archivos:
-
-- `README.md`, este fichero
-
-- `Vagrantfile`, proyecto de Vagrant
-
-- `apache2-provision.sh` con la provisión del servidor web
-
-- `dns-provision.sh` con la provisión del servidor DNS
-
-Contiene los subdirectorios:
-
-- `files/apolo.olimpo.test` raíz de documentos web de dicho sitio.
-
-- `files/atenea.olimpo.test` raíz de documentos web de dicho sitio.
-
-- `files/mercurio.olimpo.test` configuración servidor web
-
-- `files/ns1.olimpo.test` configuración servidor DNS
