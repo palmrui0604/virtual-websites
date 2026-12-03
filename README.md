@@ -1,35 +1,10 @@
-# Laboratorio web 1: Sitios virtuales
+# Laboratorio web 3: Acceso web seguro
 
-## Utilización
+Lo primero que debemos hacer es activar el firewall `ufw`, y configurarlo para permitir los puertos de `ssh`, `http` y `https`:
+![1](screenshots/1.png)
 
-Ejecutaremos:
+El segundo paso es crear un certificado ssl para verificar la autenticidad del servidor web y permitir la conexión segura:
+![2](screenshots/2.png)
 
-   vagrant up
-
-Tendremos dos máquinas virtuales:
-
-- `dns`
-
-- `web`
-
-## Contenido
-
-Contiene los siguientes archivos:
-
-- `README.md`, este fichero
-
-- `Vagrantfile`, proyecto de Vagrant
-
-- `apache2-provision.sh` con la provisión del servidor web
-
-- `dns-provision.sh` con la provisión del servidor DNS
-
-Contiene los subdirectorios:
-
-- `files/apolo.olimpo.test` raíz de documentos web de dicho sitio.
-
-- `files/atenea.olimpo.test` raíz de documentos web de dicho sitio.
-
-- `files/mercurio.olimpo.test` configuración servidor web
-
-- `files/ns1.olimpo.test` configuración servidor DNS
+Al haber introducido el comando anterior, se nos pedirá rellenar una serie de datos relacionados con la organización que crea el certificado:
+![3](screenshots/3.png)
